@@ -1,0 +1,153 @@
+.section {
+  padding: 100px 0;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(closest-side, rgba(15, 184, 163, 0.1), transparent);
+  pointer-events: none;
+}
+
+.head {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 44px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--teal);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.2vw, 34px);
+  color: var(--ink);
+  margin-top: 12px;
+  line-height: 1.2;
+}
+
+.sub {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.frame {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #04140f;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 16 / 9;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(15, 184, 163, 0.16), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(15, 184, 163, 0.1), transparent 50%),
+    #04140f;
+}
+
+.pulse {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-panel-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal);
+}
+
+.pulseInner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: softPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.4; }
+}
+
+.placeholderText {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-panel-muted);
+}
+
+.soundPill {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(6, 32, 27, 0.78);
+  border: 1px solid rgba(15, 184, 163, 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  animation: soundPillIn 0.4s var(--ease-out), soundPillPulse 2.4s ease-in-out 0.4s infinite;
+  transition: transform 0.25s var(--ease-out), background 0.25s ease;
+}
+
+.soundPill:hover {
+  background: rgba(6, 32, 27, 0.92);
+  transform: translateY(-2px);
+}
+
+.soundPill svg {
+  color: var(--teal);
+}
+
+@keyframes soundPillIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes soundPillPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(15, 184, 163, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(15, 184, 163, 0.1); }
+}

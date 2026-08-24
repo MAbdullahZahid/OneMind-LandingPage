@@ -1,0 +1,95 @@
+.section {
+  padding: 108px 0;
+}
+
+.table {
+  max-width: 760px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tableHead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.headCell {
+  padding: 18px 26px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.headCell.old {
+  background: var(--paper-tint);
+  color: var(--ink-faint);
+}
+
+.headCell.new {
+  background: var(--ink-panel);
+  color: var(--teal);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+  transition: background 0.3s ease;
+}
+
+.row:hover {
+  background: var(--paper-tint-2);
+}
+
+.row:hover .cell.old::before,
+.row:hover .cell.new::before {
+  transform: scale(1.25);
+}
+
+.cell.old::before,
+.cell.new::before {
+  transition: transform 0.25s var(--ease-out);
+  display: inline-block;
+}
+
+.cell {
+  padding: 18px 26px;
+  font-size: 15px;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cell.old {
+  color: var(--ink-faint);
+}
+
+.cell.old::before {
+  content: "×";
+  color: #cbb8a3;
+  font-weight: 600;
+}
+
+.cell.new {
+  color: var(--ink);
+  font-weight: 500;
+  background: var(--paper-tint);
+}
+
+.cell.new::before {
+  content: "✓";
+  color: var(--teal-strong);
+  font-weight: 700;
+}
+
+@media (max-width: 620px) {
+  .headCell,
+  .cell {
+    padding: 14px 16px;
+    font-size: 13.5px;
+  }
+}
